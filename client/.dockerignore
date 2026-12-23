@@ -1,0 +1,34 @@
+# Dependencies & caches
+node_modules
+npm-debug.log*
+.npm
+
+# Build artifacts (rebuilt inside Docker)
+dist
+dist-ssr
+
+# Secrets & environment files (never bake into images)
+.env
+.env.*
+!.env.example
+
+# Git & editor files
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+*.swo
+
+# Tests, coverage & logs
+coverage
+playwright-report
+test-results
+logs
+*.log
+
+# Misc non-runtime files
+README.md
+inventory_report.py
+*.md
+

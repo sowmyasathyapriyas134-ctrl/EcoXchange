@@ -4,7 +4,7 @@ import { useAuthStore } from "@/store/auth.store";
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
   import.meta.env.VITE_API_URL?.replace(/\/api\/?$/, "") ||
-  "http://localhost:5000";
+  (typeof window !== "undefined" ? window.location.origin : "");
 
 let socket = null;
 let status = "disconnected";

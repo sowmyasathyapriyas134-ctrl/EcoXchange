@@ -43,34 +43,44 @@ const { dashboardRoutes } = require("./routes/dashboardRoutes");
 const { deliveryRouter } = require("./routes/deliveryRoutes");
 const { errorMiddleware } = require("./middleware/errorMiddleware");
 const { validateEnv } = require("./config/env");
+const { createCorsOriginValidator } = require("./config/cors");
 
 validateEnv();
 
 const app = express();
 
+// Configure trust proxy appropriately behind Nginx / Render reverse proxies
+function resolveTrustProxy() {
+  const raw = process.env.TRUST_PROXY;
+  if (raw === undefined || raw === "") {
+    return process.env.NODE_ENV === "production" ? 1 : false;
+  }
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  const num = Number(raw);
+  return Number.isNaN(num) ? raw : num;
+}
+
+app.set("trust proxy", resolveTrustProxy());
+
 app.use(
   cors({
-    origin: (origin, callback) => {
-      const allowedOrigins = [
-        process.env.CLIENT_URL,
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-      ].filter(Boolean);
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: createCorsOriginValidator(),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      if (req.originalUrl && req.originalUrl.startsWith("/api/payments/webhook")) {
+        req.rawBody = Buffer.from(buf);
+      }
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(mongoSanitize());

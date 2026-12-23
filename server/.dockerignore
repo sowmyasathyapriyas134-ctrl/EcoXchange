@@ -1,0 +1,28 @@
+# Dependencies & caches
+node_modules
+npm-debug.log*
+.npm
+
+# Secrets & environment files (never bake into images)
+.env
+.env.*
+!.env.example
+
+# Git & editor files
+.git
+.gitignore
+.vscode
+.idea
+
+# Tests, coverage, logs & scratch files
+tests
+coverage
+logs
+*.log
+tmp
+tmp-health-check.js
+write-seed.js
+check-indexes.js
+README.md
+*.md
+

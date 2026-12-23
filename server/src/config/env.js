@@ -3,7 +3,7 @@
  * Fails fast in production; warns in development for optional keys.
  */
 
-const REQUIRED_ALWAYS = ["MONGODB_URI", "JWT_SECRET"];
+const REQUIRED_ALWAYS = ["MONGODB_URI", "JWT_SECRET", "QR_SECRET"];
 
 const REQUIRED_PRODUCTION = [
   "CLIENT_URL",
@@ -35,18 +35,24 @@ function validateEnv() {
     for (const key of REQUIRED_PRODUCTION) {
       if (!process.env[key]) missing.push(key);
     }
-    const hasFirebase = FIREBASE_KEYS.every((k) => Boolean(process.env[k]));
-    if (!hasFirebase) {
-      missing.push("FIREBASE_* (project, client email, private key)");
-    }
     const hasCloudinary = CLOUDINARY_KEYS.every((k) => Boolean(process.env[k]));
     if (!hasCloudinary) {
       missing.push("CLOUDINARY_* (cloud name, api key, secret)");
     }
+    if (!process.env.RAZORPAY_WEBHOOK_SECRET) {
+      console.warn(
+        "[env] RAZORPAY_WEBHOOK_SECRET is not set; POST /api/payments/webhook will reject requests until configured."
+      );
+    }
+    if (!FIREBASE_KEYS.every((k) => Boolean(process.env[k]))) {
+      console.warn(
+        "[env] Firebase Admin keys not set (optional — firebaseAuthController is currently unmounted)."
+      );
+    }
   } else {
     const optional = [];
     if (!FIREBASE_KEYS.every((k) => process.env[k])) {
-      optional.push("Firebase Admin (OTP verify disabled without it)");
+      optional.push("Firebase Admin (optional, currently unmounted)");
     }
     if (!CLOUDINARY_KEYS.every((k) => process.env[k])) {
       optional.push("Cloudinary (uploads may fail)");
@@ -61,7 +67,7 @@ function validateEnv() {
 
   if (missing.length) {
     throw new Error(
-      `Missing required environment variables:\n  - ${missing.join("\n  - ")}`,
+      `Missing required environment variables:\n  - ${missing.join("\n  - ")}`
     );
   }
 

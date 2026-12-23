@@ -40,18 +40,28 @@ const createMembershipOrder = async (req, res, next) => {
       );
     }
 
+    const isProduction = process.env.NODE_ENV === "production";
     const amountInRupees = 300;
     const receipt = `mb_upg_${user._id}_${Date.now()}`;
 
-    // Create Razorpay Order or fallback demo order ID
-    let razorpayOrderId = `demo_ord_${crypto.randomBytes(8).toString("hex")}`;
+    // Create Razorpay Order (demo fallback strictly disabled in production)
+    let razorpayOrderId = null;
     try {
       const razorpayOrder = await createRazorpayOrder(amountInRupees, receipt);
       if (razorpayOrder && razorpayOrder.id) {
         razorpayOrderId = razorpayOrder.id;
       }
     } catch (e) {
-      console.log("[Razorpay Order] Using fallback order ID:", razorpayOrderId);
+      if (isProduction) {
+        return sendError(res, 503, "Payment gateway is unavailable. Please try again later.");
+      }
+    }
+
+    if (!razorpayOrderId) {
+      if (isProduction) {
+        return sendError(res, 503, "Payment gateway is not configured.");
+      }
+      razorpayOrderId = `demo_ord_${crypto.randomBytes(8).toString("hex")}`;
     }
 
     const purchase = await MembershipPurchase.create({
@@ -70,7 +80,9 @@ const createMembershipOrder = async (req, res, next) => {
         purchaseId: purchase._id,
         amount: amountInRupees * 100, // paise for Razorpay frontend SDK
         currency: "INR",
-        key: process.env.RAZORPAY_KEY_ID || "rzp_test_demo_key",
+        key: isProduction
+          ? process.env.RAZORPAY_KEY_ID
+          : process.env.RAZORPAY_KEY_ID || "rzp_test_demo_key",
         binSize,
       },
     });
@@ -95,13 +107,31 @@ const verifyMembershipPayment = async (req, res, next) => {
     const purchase = await MembershipPurchase.findById(purchaseId);
     if (!purchase) return sendError(res, 404, "Purchase record not found");
 
+    // Ownership check BEFORE mutating or disclosing purchase state (prevents IDOR)
+    if (String(purchase.user) !== String(req.user._id)) {
+      return sendError(res, 403, "Forbidden: you do not own this purchase record");
+    }
+
     if (purchase.paymentStatus === "success") {
       return sendError(res, 400, "Payment has already been verified and processed");
     }
 
-    // Enforce strict payment signature verification in production
+    // Ensure the order ID matches the stored purchase record
+    if (
+      razorpayOrderId &&
+      purchase.razorpayOrderId &&
+      razorpayOrderId !== purchase.razorpayOrderId
+    ) {
+      return sendError(res, 400, "Order ID does not match purchase record");
+    }
+
+    // Enforce strict payment signature verification in production or when secret is configured
     const isProduction = process.env.NODE_ENV === "production";
     const isSecretSet = Boolean(process.env.RAZORPAY_KEY_SECRET);
+
+    if (isProduction && !isSecretSet) {
+      return sendError(res, 503, "Payment gateway verification is not configured");
+    }
 
     if (isProduction || isSecretSet) {
       if (!razorpaySignature || !razorpayOrderId || !razorpayPaymentId) {
@@ -112,7 +142,7 @@ const verifyMembershipPayment = async (req, res, next) => {
 
       const isValid = await verifyPayment(
         razorpaySignature,
-        razorpayOrderId,
+        purchase.razorpayOrderId || razorpayOrderId,
         razorpayPaymentId
       );
       if (!isValid) {
@@ -124,7 +154,7 @@ const verifyMembershipPayment = async (req, res, next) => {
 
     // Update Purchase status
     purchase.razorpayPaymentId = razorpayPaymentId || `pay_${Date.now()}`;
-    purchase.razorpaySignature = razorpaySignature || "demo_sig";
+    purchase.razorpaySignature = razorpaySignature || (isProduction ? "" : "demo_sig");
     purchase.paymentStatus = "success";
     await purchase.save();
 

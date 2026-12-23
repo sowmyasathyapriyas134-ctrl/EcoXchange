@@ -1,7 +1,9 @@
 // eslint-disable-next-line no-unused-vars
 const errorMiddleware = (err, req, res, next) => {
   const statusCode =
-    res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+    err.statusCode ||
+    err.status ||
+    (res.statusCode && res.statusCode !== 200 ? res.statusCode : 500);
 
   return res.status(statusCode).json({
     success: false,

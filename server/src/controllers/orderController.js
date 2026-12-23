@@ -79,6 +79,15 @@ const checkout = async (req, res, next) => {
 
     const rzpOrder = await createRazorpayOrder(total, `order_${req.user._id}_${Date.now()}`);
 
+    if (!rzpOrder && process.env.NODE_ENV === "production") {
+      return res.status(503).json({
+        success: false,
+        message: "Payment gateway is not configured",
+      });
+    }
+
+    const resolvedRazorpayOrderId = rzpOrder ? rzpOrder.id : "demo_order_id";
+
     const order = await Order.create({
       user: req.user._id,
       items: orderItems,
@@ -89,7 +98,7 @@ const checkout = async (req, res, next) => {
       paymentStatus: "unpaid",
       deliveryStatus: "created",
       shippingAddress: shippingAddress || req.user.address || "",
-      razorpayOrderId: rzpOrder ? rzpOrder.id : "demo_order_id",
+      razorpayOrderId: resolvedRazorpayOrderId,
     });
 
     return res.status(201).json({
@@ -97,7 +106,7 @@ const checkout = async (req, res, next) => {
       message: "Order created successfully",
       data: {
         order,
-        razorpayOrderId: rzpOrder ? rzpOrder.id : "demo_order_id",
+        razorpayOrderId: resolvedRazorpayOrderId,
         amount: total * 100,
         currency: "INR"
       },
