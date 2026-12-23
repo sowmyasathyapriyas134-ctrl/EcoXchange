@@ -1,0 +1,33 @@
+# ==========================================================
+# EcoXchange - Development Docker Compose Override
+# ==========================================================
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# Notes:
+#   - Uses local server/.env (including QR_SECRET, MONGODB_URI, etc.).
+#   - Forces NODE_ENV=development and TRUST_PROXY=false.
+#   - Bind-mounts server/src read-only for quick inspection (restart backend to pick up changes).
+#   - For frontend HMR, you can alternatively run `npm --prefix client run dev` on port 5173.
+# ==========================================================
+
+services:
+  backend:
+    environment:
+      NODE_ENV: development
+      TRUST_PROXY: "false"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+    volumes:
+      - ./server/src:/app/src:ro
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+
+  frontend:
+    build:
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+        VITE_SOCKET_URL: ${VITE_SOCKET_URL:-}
+        VITE_ENABLE_DEMO_AUTH: ${VITE_ENABLE_DEMO_AUTH:-false}
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+
