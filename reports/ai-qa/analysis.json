@@ -1,0 +1,650 @@
+{
+  "generatedAt": "2026-12-28T15:35:39.628Z",
+  "mode": "deterministic-static-analysis",
+  "totals": {
+    "routeFiles": 25,
+    "controllerFiles": 22,
+    "endpointsDiscovered": 169,
+    "untestedEndpoints": 82,
+    "clientPages": 79,
+    "untestedClientPages": 77,
+    "serverTestFiles": 7,
+    "clientTestFiles": 4
+  },
+  "untestedEndpointsByPriority": {
+    "P0": [
+      {
+        "file": "authRoutes.js",
+        "method": "POST",
+        "path": "/reset-password",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "authRoutes.js",
+        "method": "PUT",
+        "path": "/profile",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "membershipRoutes.js",
+        "method": "GET",
+        "path": "/toolkit",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "membershipRoutes.js",
+        "method": "GET",
+        "path": "/qrcode",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "rewardRoutes.js",
+        "method": "GET",
+        "path": "/my-redemptions",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "rewardRoutes.js",
+        "method": "PUT",
+        "path": "/:id",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "rewardRoutes.js",
+        "method": "DELETE",
+        "path": "/:id",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "walletRoutes.js",
+        "method": "GET",
+        "path": "/ledger",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "walletRoutes.js",
+        "method": "GET",
+        "path": "/transactions",
+        "priority": "P0",
+        "hasDirectOrPartialTest": false
+      }
+    ],
+    "P1": [
+      {
+        "file": "adminRoutes.js",
+        "method": "POST",
+        "path": "/create-admin",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "POST",
+        "path": "/scan",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "POST",
+        "path": "/proofs",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "GET",
+        "path": "/proofs",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "GET",
+        "path": "/proofs/:id",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "DELETE",
+        "path": "/proofs/:id",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "POST",
+        "path": "/location",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "deliveryRoutes.js",
+        "method": "GET",
+        "path": "/analytics",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "GET",
+        "path": "/:id",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "GET",
+        "path": "/:id/qr-token",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/cancel",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/approve",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/reject",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/assign-agent",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "GET",
+        "path": "/agent/assigned",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/accept",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/start",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "pickupRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/complete",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "recycleRoutes.js",
+        "method": "PUT",
+        "path": "/accept/:pickupId",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "recycleRoutes.js",
+        "method": "PUT",
+        "path": "/process/:pickupId",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "recycleRoutes.js",
+        "method": "GET",
+        "path": "/report",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "recycleRoutes.js",
+        "method": "GET",
+        "path": "/processed",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/users-by-area",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/agents",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/agent-locations",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/agents/:id/history",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "POST",
+        "path": "/delivery-agents",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "PATCH",
+        "path": "/delivery-agents/:id",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "PATCH",
+        "path": "/delivery-agents/:id/status",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/pickups",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/proofs",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "PATCH",
+        "path": "/pickups/:id/verify",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "PATCH",
+        "path": "/pickups/:id/reject-verification",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "POST",
+        "path": "/assign-task",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "supervisorRoutes.js",
+        "method": "GET",
+        "path": "/analytics",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "trialRoutes.js",
+        "method": "GET",
+        "path": "/schedule",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "trialRoutes.js",
+        "method": "GET",
+        "path": "/progress",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "trialRoutes.js",
+        "method": "GET",
+        "path": "/pending",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "wasteRoutes.js",
+        "method": "GET",
+        "path": "/mine",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "wasteRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/status",
+        "priority": "P1",
+        "hasDirectOrPartialTest": false
+      }
+    ],
+    "P2": [
+      {
+        "file": "analyticsRoutes.js",
+        "method": "GET",
+        "path": "/agent",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "cartRoutes.js",
+        "method": "POST",
+        "path": "/add",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "cartRoutes.js",
+        "method": "PATCH",
+        "path": "/item/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "cartRoutes.js",
+        "method": "DELETE",
+        "path": "/item/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "dashboardRoutes.js",
+        "method": "GET",
+        "path": "/citizen",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/products",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/products/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "POST",
+        "path": "/orders",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/my-orders",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "POST",
+        "path": "/products",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "PUT",
+        "path": "/products/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "DELETE",
+        "path": "/products/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/my-products",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/my-sales-report",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "PUT",
+        "path": "/products/:id/approve",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "PUT",
+        "path": "/products/:id/reject",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/orders",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "marketplaceRoutes.js",
+        "method": "GET",
+        "path": "/analytics",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "notificationRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/read",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "notificationRoutes.js",
+        "method": "PATCH",
+        "path": "/read-all",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "orderRoutes.js",
+        "method": "POST",
+        "path": "/checkout",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "orderRoutes.js",
+        "method": "GET",
+        "path": "/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "revenueRoutes.js",
+        "method": "GET",
+        "path": "/summary",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "revenueRoutes.js",
+        "method": "GET",
+        "path": "/history",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "revenueRoutes.js",
+        "method": "GET",
+        "path": "/analytics",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "scheduleRoutes.js",
+        "method": "GET",
+        "path": "/:id/capacity",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "scheduleRoutes.js",
+        "method": "PUT",
+        "path": "/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "scheduleRoutes.js",
+        "method": "DELETE",
+        "path": "/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "scheduleRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/status",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "shipmentRoutes.js",
+        "method": "GET",
+        "path": "/:id",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "shipmentRoutes.js",
+        "method": "PATCH",
+        "path": "/:id/status",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "shipmentRoutes.js",
+        "method": "POST",
+        "path": "/:id/confirm-receipt",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      },
+      {
+        "file": "userRoutes.js",
+        "method": "GET",
+        "path": "/profile",
+        "priority": "P2",
+        "hasDirectOrPartialTest": false
+      }
+    ]
+  },
+  "securityChecks": [
+    {
+      "area": "IDOR / Ownership",
+      "status": "covered_in_phase1",
+      "note": "paymentRoutes /verify and membershipController /verify-payment verified with 403 regression tests."
+    },
+    {
+      "area": "Webhook HMAC Raw-Body Verification",
+      "status": "covered_in_phase1",
+      "note": "x-razorpay-signature checked over req.rawBody using timingSafeEqual."
+    },
+    {
+      "area": "Socket.IO JWT & Room Isolation",
+      "status": "covered_in_phase1",
+      "note": "Unauthenticated sockets rejected; arbitrary userId room join blocked."
+    },
+    {
+      "area": "File Upload MIME/Size Limits",
+      "status": "needs_more_tests",
+      "note": "uploadMiddleware rejects non-image files and files >5MB; verify with unit tests."
+    },
+    {
+      "area": "Password Reset & OTP Rate Limiting",
+      "status": "needs_more_tests",
+      "note": "Test forgot/reset token expiry, reuse prevention, and OTP max-attempt lockout."
+    }
+  ],
+  "sampleUntestedPages": [
+    "admin/AdminAnalyticsPage.jsx",
+    "admin/AdminAuditLogsPage.jsx",
+    "admin/AdminDashboardPage.jsx",
+    "admin/AdminDeliveryAgentsPage.jsx",
+    "admin/AdminEcoPointsPage.jsx",
+    "admin/AdminLoginPage.jsx",
+    "admin/AdminMarketplacePage.jsx",
+    "admin/AdminMembersPage.jsx",
+    "admin/AdminNotificationsPage.jsx",
+    "admin/AdminOrdersPage.jsx",
+    "admin/AdminPaymentsPage.jsx",
+    "admin/AdminPickupsPage.jsx",
+    "admin/AdminProfilePage.jsx",
+    "admin/AdminRecyclersPage.jsx",
+    "admin/AdminReportsPage.jsx",
+    "admin/AdminRewardsPage.jsx",
+    "admin/AdminRolesPage.jsx",
+    "admin/AdminSettingsPage.jsx",
+    "admin/AdminSupervisorsPage.jsx",
+    "admin/AdminTrialMembersPage.jsx",
+    "admin/AdminUserDetailPage.jsx",
+    "admin/AdminUsersPage.jsx",
+    "admin/AdminWalletPage.jsx",
+    "auth/ForgotPasswordPage.jsx",
+    "auth/RegisterPage.jsx"
+  ]
+}

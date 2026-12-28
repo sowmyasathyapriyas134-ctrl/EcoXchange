@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-28T15:35:39.698Z",
+  "provider": "deterministic-local",
+  "requiresHumanReview": true,
+  "note": "AI suggestions are NOT executed automatically and do NOT represent verified pass/fail results.",
+  "suggestions": [
+    {
+      "id": "P0-POST-_reset-password",
+      "priority": "P0",
+      "target": "POST /reset-password (authRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P0-PUT-_profile",
+      "priority": "P0",
+      "target": "PUT /profile (authRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P0-GET-_toolkit",
+      "priority": "P0",
+      "target": "GET /toolkit (membershipRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P0-GET-_qrcode",
+      "priority": "P0",
+      "target": "GET /qrcode (membershipRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P0-GET-_my-redemptions",
+      "priority": "P0",
+      "target": "GET /my-redemptions (rewardRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P1-POST-_create-admin",
+      "priority": "P1",
+      "target": "POST /create-admin (adminRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P1-POST-_scan",
+      "priority": "P1",
+      "target": "POST /scan (deliveryRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P1-POST-_proofs",
+      "priority": "P1",
+      "target": "POST /proofs (deliveryRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P1-GET-_proofs",
+      "priority": "P1",
+      "target": "GET /proofs (deliveryRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P1-GET-_proofs__id",
+      "priority": "P1",
+      "target": "GET /proofs/:id (deliveryRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P2-GET-_agent",
+      "priority": "P2",
+      "target": "GET /agent (analyticsRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P2-POST-_add",
+      "priority": "P2",
+      "target": "POST /add (cartRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P2-PATCH-_item__id",
+      "priority": "P2",
+      "target": "PATCH /item/:id (cartRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P2-DELETE-_item__id",
+      "priority": "P2",
+      "target": "DELETE /item/:id (cartRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    },
+    {
+      "id": "P2-GET-_citizen",
+      "priority": "P2",
+      "target": "GET /citizen (dashboardRoutes.js)",
+      "framework": "jest+supertest",
+      "source": "deterministic-rule-engine",
+      "status": "suggested_pending_review",
+      "cases": [
+        "Positive: returns expected 2xx status with valid auth and payload",
+        "Negative: returns 401 when JWT token is missing or expired",
+        "RBAC: returns 403 when called with an unauthorized role",
+        "Validation: returns 400 on malformed IDs or missing required fields"
+      ]
+    }
+  ]
+}

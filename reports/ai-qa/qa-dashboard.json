@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-28T15:35:39.769Z",
+  "verifiedDeterministicResults": {
+    "note": "Populated from actual test runner executions.",
+    "suites": {
+      "backendJest": "See docs/AI_TEST_REPORT.md",
+      "securityRegression": "See docs/AI_TEST_REPORT.md",
+      "frontendVitest": "See docs/AI_TEST_REPORT.md",
+      "playwrightE2E": "See docs/AI_TEST_REPORT.md"
+    }
+  },
+  "staticAnalysis": {
+    "routeFiles": 25,
+    "controllerFiles": 22,
+    "endpointsDiscovered": 169,
+    "untestedEndpoints": 82,
+    "clientPages": 79,
+    "untestedClientPages": 77,
+    "serverTestFiles": 7,
+    "clientTestFiles": 4
+  },
+  "securityChecks": [
+    {
+      "area": "IDOR / Ownership",
+      "status": "covered_in_phase1",
+      "note": "paymentRoutes /verify and membershipController /verify-payment verified with 403 regression tests."
+    },
+    {
+      "area": "Webhook HMAC Raw-Body Verification",
+      "status": "covered_in_phase1",
+      "note": "x-razorpay-signature checked over req.rawBody using timingSafeEqual."
+    },
+    {
+      "area": "Socket.IO JWT & Room Isolation",
+      "status": "covered_in_phase1",
+      "note": "Unauthenticated sockets rejected; arbitrary userId room join blocked."
+    },
+    {
+      "area": "File Upload MIME/Size Limits",
+      "status": "needs_more_tests",
+      "note": "uploadMiddleware rejects non-image files and files >5MB; verify with unit tests."
+    },
+    {
+      "area": "Password Reset & OTP Rate Limiting",
+      "status": "needs_more_tests",
+      "note": "Test forgot/reset token expiry, reuse prevention, and OTP max-attempt lockout."
+    }
+  ],
+  "aiSuggestionsPendingReview": 15,
+  "aiProvider": "deterministic-local"
+}
