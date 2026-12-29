@@ -412,7 +412,7 @@ describe("Phase 1 Security & Container-Readiness Regression Tests", () => {
 
   // ── 7. Socket.IO JWT Authentication & Room Isolation ──────────────────────
   it("Socket.IO rejects unauthenticated connections and blocks joining other users' rooms", async () => {
-    const { io: ioClient } = await import("../../client/node_modules/socket.io-client/build/esm/index.js");
+    const { io: ioClient } = await import("socket.io-client");
     const url = `http://127.0.0.1:${port}`;
 
     // 7a. Unauthenticated connection must fail
