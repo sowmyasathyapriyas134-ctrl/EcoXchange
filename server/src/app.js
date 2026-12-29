@@ -107,6 +107,20 @@ app.use("/api/payments/create-order", strictLimiter);
 app.use("/api/payments/verify", strictLimiter);
 app.use("/api/shipments/:id/confirm-receipt", strictLimiter);
 
+// Strict rate limiter for authentication & password-reset endpoints
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  skip: () => process.env.NODE_ENV === "test",
+  message: { success: false, message: "Too many authentication attempts, please try again later." },
+});
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/send-otp", authLimiter);
+app.use("/api/auth/verify-otp", authLimiter);
+app.use("/api/auth/forgot-password", authLimiter);
+app.use("/api/auth/reset-password", authLimiter);
+
 // Routes
 app.use(healthRouter);
 

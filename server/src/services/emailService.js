@@ -58,7 +58,11 @@ async function sendPasswordResetEmail(email, rawToken, resetUrl) {
   `;
 
   if (!transporter) {
-    // Dev fallback: log to console
+    if (process.env.NODE_ENV === "production") {
+      console.error("[email] SMTP is not configured in production; password reset email not sent.");
+      return;
+    }
+    // Dev fallback: log to console only outside production
     console.log("\n=== PASSWORD RESET EMAIL (SMTP not configured) ===");
     console.log(`To: ${email}`);
     console.log(`Reset URL: ${resetUrl}`);

@@ -27,11 +27,16 @@ cloudinary.config({
   secure: true,
 });
 
-// Helper function to upload a file buffer to Cloudinary (with Data URI dev fallback)
+// Helper function to upload a file buffer to Cloudinary (dev fallback disabled in production)
 const uploadToCloudinary = (buffer, options = {}) =>
   new Promise((resolve, reject) => {
-    // If Cloudinary environment variables are missing, fallback to Data URI
+    const isProduction = process.env.NODE_ENV === "production";
+
+    // If Cloudinary environment variables are missing, fail fast in production
     if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY) {
+      if (isProduction) {
+        return reject(new Error("Cloudinary is not configured in production"));
+      }
       const mime = options.mimetype || "image/jpeg";
       const base64 = buffer ? buffer.toString("base64") : "";
       const dataUri = `data:${mime};base64,${base64}`;
@@ -52,7 +57,10 @@ const uploadToCloudinary = (buffer, options = {}) =>
       uploadOptions,
       (error, result) => {
         if (error) {
-          // Fallback to Data URI if Cloudinary fails (e.g. invalid credentials)
+          if (isProduction) {
+            return reject(error);
+          }
+          // Fallback to Data URI only outside production
           const mime = options.mimetype || "image/jpeg";
           const base64 = buffer ? buffer.toString("base64") : "";
           const dataUri = `data:${mime};base64,${base64}`;

@@ -182,3 +182,206 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.prod.yml config --quiet
           rm -f server/.env
 
+  deploy-backend:
+    name: Deploy Backend (Render)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs:
+      - backend
+      - frontend
+      - e2e
+      - docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    environment: production
+    outputs:
+      deploy_id: ${{ steps.render_deploy.outputs.deploy_id }}
+    steps:
+      - name: Trigger Render deployment for exact commit SHA
+        id: render_deploy
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$RENDER_API_KEY" ] || [ -z "$RENDER_SERVICE_ID" ]; then
+            echo "Missing RENDER_API_KEY or RENDER_SERVICE_ID secret."
+            exit 1
+          fi
+          RESPONSE=$(curl -sS -w "\n%{http_code}" \
+            -X POST "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
+            -H "Authorization: Bearer ${RENDER_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"commitId\":\"${COMMIT_SHA}\"}")
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "Render deploy API failed with HTTP ${HTTP_CODE}."
+            exit 1
+          fi
+          DEPLOY_ID=$(echo "$BODY" | jq -r '.id // empty')
+          if [ -z "$DEPLOY_ID" ]; then
+            echo "Render deploy response did not include a deploy ID."
+            exit 1
+          fi
+          echo "deploy_id=${DEPLOY_ID}" >> "$GITHUB_OUTPUT"
+          echo "Triggered Render deploy ${DEPLOY_ID} for commit ${COMMIT_SHA}."
+
+      - name: Poll Render deployment status until live
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          DEPLOY_ID: ${{ steps.render_deploy.outputs.deploy_id }}
+        run: |
+          for i in $(seq 1 60); do
+            STATUS=$(curl -sS \
+              -H "Authorization: Bearer ${RENDER_API_KEY}" \
+              "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys/${DEPLOY_ID}" \
+              | jq -r '.status // empty')
+            echo "Poll $i/60: Render deploy status = ${STATUS}"
+            if [ "$STATUS" = "live" ]; then
+              echo "Render deployment is live."
+              exit 0
+            fi
+            if [ "$STATUS" = "build_failed" ] || [ "$STATUS" = "update_failed" ] || [ "$STATUS" = "canceled" ] || [ "$STATUS" = "deactivated" ]; then
+              echo "Render deployment ended with failure status: ${STATUS}."
+              exit 1
+            fi
+            sleep 15
+          done
+          echo "Timed out waiting for Render deployment to go live."
+          exit 1
+
+  deploy-frontend:
+    name: Deploy Frontend (Vercel)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs:
+      - backend
+      - frontend
+      - e2e
+      - docker
+      - deploy-backend
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    environment: production
+    outputs:
+      deploy_url: ${{ steps.vercel_deploy.outputs.deploy_url }}
+    steps:
+      - name: Checkout exact CI-verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: client
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel
+
+      - name: Pull Vercel production configuration
+        working-directory: client
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel pull --yes --environment=production
+
+      - name: Build production frontend artifacts
+        working-directory: client
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel build --prod
+
+      - name: Deploy prebuilt artifacts to Vercel
+        id: vercel_deploy
+        working-directory: client
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          DEPLOY_URL=$(vercel deploy --prebuilt --prod)
+          echo "deploy_url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
+          echo "Deployed Vercel URL: ${DEPLOY_URL}"
+
+  verify-deployment:
+    name: Post-Deployment Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs:
+      - deploy-backend
+      - deploy-frontend
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Verify backend health endpoint
+        env:
+          BACKEND_HEALTH_URL: ${{ vars.BACKEND_HEALTH_URL }}
+        run: |
+          if [ -z "$BACKEND_HEALTH_URL" ]; then
+            echo "BACKEND_HEALTH_URL variable is not configured."
+            exit 1
+          fi
+          for i in $(seq 1 12); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${BACKEND_HEALTH_URL}" || true)
+            if [ "$STATUS" = "200" ]; then
+              echo "Backend health check passed (HTTP 200)."
+              exit 0
+            fi
+            echo "Attempt $i: HTTP ${STATUS}; retrying in 10s..."
+            sleep 10
+          done
+          echo "Backend health check failed."
+          exit 1
+
+      - name: Verify frontend accessibility
+        env:
+          FRONTEND_URL: ${{ vars.FRONTEND_URL }}
+        run: |
+          if [ -z "$FRONTEND_URL" ]; then
+            echo "FRONTEND_URL variable is not configured."
+            exit 1
+          fi
+          for i in $(seq 1 6); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${FRONTEND_URL}" || true)
+            if [ "$STATUS" = "200" ]; then
+              echo "Frontend check passed (HTTP 200)."
+              exit 0
+            fi
+            echo "Attempt $i: HTTP ${STATUS}; retrying in 10s..."
+            sleep 10
+          done
+          echo "Frontend check failed."
+          exit 1
+
+      - name: Write deployment summary
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          RENDER_DEPLOY_ID: ${{ needs.deploy-backend.outputs.deploy_id }}
+          BACKEND_HEALTH_URL: ${{ vars.BACKEND_HEALTH_URL }}
+          VERCEL_DEPLOY_URL: ${{ needs.deploy-frontend.outputs.deploy_url }}
+          FRONTEND_URL: ${{ vars.FRONTEND_URL }}
+        run: |
+          {
+            echo "## EcoXchange Production Deployment"
+            echo "- **Commit SHA:** \`${COMMIT_SHA}\`"
+            echo "- **Render Deploy ID:** \`${RENDER_DEPLOY_ID}\`"
+            echo "- **Backend Health:** ${BACKEND_HEALTH_URL} (HTTP 200)"
+            echo "- **Vercel Deploy URL:** ${VERCEL_DEPLOY_URL}"
+            echo "- **Frontend URL:** ${FRONTEND_URL} (HTTP 200)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
