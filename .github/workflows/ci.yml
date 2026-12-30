@@ -294,7 +294,6 @@ jobs:
         run: npm install --global vercel
 
       - name: Pull Vercel production configuration
-        working-directory: client
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -302,7 +301,6 @@ jobs:
         run: vercel pull --yes --environment=production
 
       - name: Build production frontend artifacts
-        working-directory: client
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -311,7 +309,6 @@ jobs:
 
       - name: Deploy prebuilt artifacts to Vercel
         id: vercel_deploy
-        working-directory: client
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
