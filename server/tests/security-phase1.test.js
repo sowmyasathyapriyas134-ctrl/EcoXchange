@@ -122,6 +122,14 @@ describe("Phase 1 Security & Container-Readiness Regression Tests", () => {
   });
 
   // ── 1. Health & Readiness ──────────────────────────────────────────────────
+  it("GET /health returns 200 ok with ISO timestamp", async () => {
+    const res = await httpRequest(port, { path: "/health" });
+    assert.equal(res.status, 200);
+    assert.equal(res.json.status, "ok");
+    assert.equal(typeof res.json.timestamp, "string");
+    assert.ok(!Number.isNaN(Date.parse(res.json.timestamp)));
+  });
+
   it("GET /api/health/live returns 200 alive regardless of DB state", async () => {
     const res = await httpRequest(port, { path: "/api/health/live" });
     assert.equal(res.status, 200);

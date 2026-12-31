@@ -29,7 +29,7 @@ All CI and CD jobs live inside `.github/workflows/ci.yml` (`EcoXchange CI`):
 - `VERCEL_PROJECT_ID` — Vercel project ID (Root Directory = `client`)
 
 ### Variables
-- `BACKEND_HEALTH_URL` — `https://<your-render-service>.onrender.com/api/health`
+- `BACKEND_HEALTH_URL` — `https://ecoxchange-7emx.onrender.com/health` (or `/api/health` for DB-aware readiness)
 - `FRONTEND_URL` — `https://<your-vercel-domain>`
 
 ## 4. Rollback Procedures

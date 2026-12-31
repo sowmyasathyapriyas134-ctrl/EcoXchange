@@ -11,6 +11,16 @@ const READY_STATE_LABELS = {
 };
 
 /**
+ * Lightweight root health endpoint (unauthenticated).
+ */
+router.get("/health", (req, res) => {
+  return res.status(200).json({
+    status: "ok",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+/**
  * Lightweight liveness probe (process is up and responding).
  */
 router.get("/api/health/live", (req, res) => {
